@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Performa Invoice</title>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      background-color: #f0f2f5;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 10px;
+    }
+    .invoice-output {
+      max-width: 700px;
+      width: 100%;
+      margin: 10px;
+      padding: 20px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      box-sizing: border-box;
+    }
+    .invoice-header, .invoice-footer {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+    .invoice-header h1 {
+      font-size: 1.8em;
+      margin-bottom: 5px;
+    }
+    .invoice-header h2 {
+      font-size: 1.2em;
+    }
+    .invoice-header p, .invoice-footer p {
+      font-size: 0.8em;
+      margin: 2px 0;
+    }
+    .invoice-details {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+      font-size: 0.9em;
+    }
+    .invoice-details-left, .invoice-details-right {
+      flex-basis: 48%;
+    }
+    .invoice-details-right p {
+      text-align: right;
+    }
+    .invoice-table {
+      width: 100%;
+      margin-top: 15px;
+      border-collapse: collapse;
+      font-size: 0.8em;
+    }
+    .invoice-table th, .invoice-table td {
+      border: 1px solid #e9ecef;
+      padding: 6px;
+      text-align: left;
+    }
+    .invoice-table th {
+      background-color: #f2f2f2;
+    }
+    .invoice-totals {
+      text-align: right;
+      margin-top: 15px;
+      font-size: 0.9em;
+    }
+    .invoice-totals p {
+        margin: 4px 0;
+    }
+    .terms {
+      margin-top: 20px;
+      font-size: 0.7em;
+      text-align: left;
+    }
+    .signature {
+      margin-top: 20px;
+      text-align: right;
+      font-size: 0.9em;
+    }
+    .signature p {
+      margin: 2px 0;
+    }
+    .button-container {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    .button-container button {
+      padding: 8px 16px;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      background-color: #007bff;
+      color: white;
+    }
+    .button-container button:hover {
+      background-color: #0056b3;
+    }
+    .bank-details {
+      font-size: 0.8em;
+    }
+
+    /* CSS for Print View */
+    @media print {
+        body { background-color: #fff; }
+        .invoice-output { box-shadow: none; padding: 0; margin: 0; }
+        .button-container { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="invoice-output" id="invoiceOutput">
+  <div class="invoice-header">
+    <h1>PERFORMA INVOICE</h1>
+    <h2>VIJAY SANITARY STORE</h2>
+    <p>45 Ramte Ram Road, Ghaziabad-201001</p>
+    <p>E-mail: vijaysanitarystore2010@gmail.com</p>
+    <p>GSTIN: 09AAKFV7709F1ZR</p>
+  </div>
+
+  <hr>
+
+  <div class="invoice-details">
+    <div class="invoice-details-left">
+      <p><strong>PI NO.:</strong> <span id="piNumber"></span></p>
+      <p><strong>To:</strong> <span id="recipientName"></span></p>
+    </div>
+    <div class="invoice-details-right">
+      <p><strong>Date:</strong> <span id="invoiceDate"></span></p>
+      <div class="bank-details">
+        <br>
+        <p><strong>BANK NAME:</strong> Axis Bank</p>
+        <p><strong>A/C NO.:</strong> 917030006170343</p>
+        <p><strong>IFSC:</strong> UTIB0000095</p>
+        <p><strong>BRANCH:</strong> Ambedkar Road, Ghaziabad</p>
+      </div>
+    </div>
+  </div>
+
+  <table class="invoice-table">
+    <thead>
+      <tr>
+        <th>S.NO</th>
+        <th>ITEM CODE</th>
+        <th>ITEM NAME</th>
+        <th>QUANTITY</th>
+        <th>RATE</th>
+        <th>TOTAL</th>
+      </tr>
+    </thead>
+    <tbody id="invoiceTableBody">
+      </tbody>
+  </table>
+
+  <div class="invoice-totals">
+    <p><strong>Subtotal:</strong> ₹<span id="subtotal"></span></p>
+    <p><strong>Total Discount:</strong> ₹<span id="totalDiscount"></span></p>
+    <p><strong>GST (<span id="gstPercent"></span>%):</strong> ₹<span id="gstTotal"></span></p>
+    <p><strong>TOTAL:</strong> ₹<span id="grandTotal"></span></p>
+  </div>
+
+  <hr>
+
+  <div class="invoice-footer">
+    <div class="terms">
+      <h3>Terms & Conditions:</h3>
+      <p>1. Payment 100% advance</p>
+      <p>2. Delivery within 7 days working days after recd. Payment</p>
+      <p>3. Breakage up to 2% has to be borne by customer. and above that should be informed immediately at the time of unloading. No breakage claim will be entertained after that.</p>
+      <p>4. Unloading extra has to be paid from customer directly.</p>
+    </div>
+    <div class="signature">
+      <p><strong>Regards,</strong></p>
+      <p><strong>For Vijay Sanitary Store</strong></p>
+      <p>Auth. Sign.</p>
+    </div>
+  </div>
+
+  <div class="button-container">
+    <button onclick="window.print()">Print</button>
+  </div>
+</div>
+
+<script>
+  window.onload = function() {
+    const invoiceDataString = localStorage.getItem('invoiceData');
+    if (invoiceDataString) {
+      const invoiceData = JSON.parse(invoiceDataString);
+
+      document.getElementById('piNumber').textContent = invoiceData.piNumber;
+      document.getElementById('invoiceDate').textContent = invoiceData.invoiceDate;
+      document.getElementById('recipientName').textContent = invoiceData.recipientName;
+      document.getElementById('gstPercent').textContent = invoiceData.gstRate;
+
+      const tableBody = document.getElementById('invoiceTableBody');
+      tableBody.innerHTML = '';
+      let subtotal = 0;
+
+      invoiceData.items.forEach((item, index) => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${index + 1}</td>
+          <td>${item.itemCode}</td>
+          <td>${item.itemName}</td>
+          <td>${item.quantity}</td>
+          <td>₹${item.rate}</td>
+          <td>₹${item.total}</td>
+        `;
+        tableBody.appendChild(row);
+        subtotal += parseFloat(item.total);
+      });
+
+      const totalDiscount = (subtotal * invoiceData.discount / 100).toFixed(2);
+      const subtotalAfterDiscount = (subtotal - totalDiscount).toFixed(2);
+      const gst = (subtotalAfterDiscount * invoiceData.gstRate / 100).toFixed(2);
+      const grandTotal = (parseFloat(subtotalAfterDiscount) + parseFloat(gst)).toFixed(2);
+
+      document.getElementById('subtotal').textContent = subtotal.toFixed(2);
+      document.getElementById('totalDiscount').textContent = totalDiscount;
+      document.getElementById('gstTotal').textContent = gst;
+      document.getElementById('grandTotal').textContent = grandTotal;
+
+      localStorage.removeItem('invoiceData');
+    } else {
+      alert('No invoice data found. Please create an invoice first.');
+      window.location.href = 'invoice_form.html';
+    }
+  };
+</script>
+
+</body>
+</html>
